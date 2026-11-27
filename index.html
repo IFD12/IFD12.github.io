@@ -1,254 +1,475 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
   <meta charset="utf-8">
-
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto astronomia</title>
-
+  <title>Touhou Koumakyou ~ the Embodiment of Scarlet Devil - Touhou Wiki</title>
   <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
-
-        quem { propriedade: valor; }
-
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
-
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
-
-
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
-    body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escreva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
-
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
-      font-family: "Trebuchet MS", Verdana, sans-serif;
-
-      /* Espaço entre a borda da tela e o cartão. */
-      padding: 24px 16px;
-
-      /* Tira a margem que o navegador põe sozinho. */
-      margin: 0;
-
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
-      min-height: 100vh;
+    * {
       box-sizing: border-box;
     }
 
-
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
-    main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: #fff8e7;
-
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
-
-      /* Espaço entre a borda do cartão e o texto de dentro. */
-      padding: 32px 24px;
-
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
-      border-radius: 24px;
-
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
-      max-width: 640px;
-
-      /* "auto" nas laterais centraliza o cartão na tela. */
-      margin: 24px auto;
-
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
-      line-height: 1.5;
+    body {
+      background-color: #5A0A0A;
+      font-family: "Noto Sans", sans-serif;
+      margin: 0;
+      color: #202122;
+      font-size: 14px;
+      line-height: 1.6;
     }
 
+    .layout-wiki {
+      display: flex;
+      min-height: 100vh;
+    }
 
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
+    aside.sidebar {
+      width: 190px;
+      flex-shrink: 0;
+      padding: 15px 12px;
+    }
+
+    .logo-wiki {
       text-align: center;
+      margin-bottom: 15px;
+      padding: 10px 5px;
+    }
+
+    .logo-wiki span {
+      display: block;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      line-height: 1.2;
+      text-shadow:
+        -1px -1px 0 black,
+         1px -1px 0 black,
+        -1px  1px 0 black,
+         1px  1px 0 black;
+    }
+
+    .logo-wiki small {
+      color: #ffe3c6;
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .menu-bloco {
+      background-color: #ffe3c6;
+      border: 1px solid #c9a785;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .menu-bloco h3 {
+      font-size: 11px;
+      color: #5A0A0A;
+      border-bottom: 1px solid #c9a785;
+      padding-bottom: 3px;
+      margin: 10px 0 6px 0;
+      font-weight: bold;
+    }
+
+    .menu-bloco h3:first-child {
+      margin-top: 0;
+    }
+
+    .menu-bloco ul {
+      list-style: none;
+      padding: 0;
       margin: 0;
     }
 
-
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
-    h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
-
-      /* ✏️ TROQUE: o tamanho do título. */
-      font-size: 40px;
-
-      /* center = no meio · left = à esquerda · right = à direita */
-      text-align: center;
-      margin: 8px 0 16px;
-
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
-      line-height: 1.2;
+    .menu-bloco li {
+      margin: 4px 0;
     }
 
-
-    /* ----- OS PARÁGRAFOS (p) ----- */
-    p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
+    .menu-bloco a {
+      color: #3d0606;
+      text-decoration: none;
     }
 
+    .menu-bloco a:hover {
+      text-decoration: underline;
+      color: #8A1C1C;
+    }
 
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
-    .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
-      font-size: 24px;
+    .coluna-principal {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .barra-usuario {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 6px 20px;
+      font-size: 12px;
+    }
+
+    .barra-usuario a {
+      color: #ffe3c6;
+      text-decoration: none;
+    }
+
+    .barra-usuario a:hover {
+      text-decoration: underline;
+    }
+
+    .barra-abas {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 20px 0 0;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .abas-grupo {
+      display: flex;
+    }
+
+    .aba {
+      padding: 6px 12px;
+      font-size: 13px;
+      text-decoration: none;
+      background-color: #3D0606;
+      color: #ffe3c6;
+      border: 1px solid #8A1C1C;
+      border-bottom: none;
+      margin-right: 3px;
+    }
+
+    .aba.ativa {
+      background-color: #ffffff;
+      color: #202122;
+      border-color: #a7d7f9;
       font-weight: bold;
-      margin: 32px 0 12px;
+      position: relative;
+      top: 1px;
+      z-index: 2;
     }
 
-
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
-      list-style: none;
-      padding: 0;
+    .busca-wiki {
+      margin-bottom: 4px;
     }
 
-
-    /* ----- CADA ITEM DA LISTA (li) ----- */
-    li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
-
-      font-size: 20px;
-      padding: 12px 16px;
-      border-radius: 12px;
-
-      /* Espaço entre um item e outro. */
-      margin-bottom: 10px;
+    .busca-wiki input {
+      padding: 4px 8px;
+      border: 1px solid #8A1C1C;
+      background-color: #fff;
+      font-size: 13px;
+      width: 210px;
     }
 
+    main.conteudo {
+      flex-grow: 1;
+      background-color: #ffffff;
+      border-top: 1px solid #a7d7f9;
+      border-left: 1px solid #a7d7f9;
+      padding: 20px 28px;
+    }
 
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
-    .rodape {
-      font-size: 16px;
+    .titulo-pagina {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 4px;
+      margin: 0 0 4px 0;
+      color: #000000;
+    }
+
+    .subtitulo-wiki {
+      font-size: 12px;
+      color: #54595d;
+      margin-bottom: 16px;
+    }
+
+    main a {
+      color: #0645ad;
+      text-decoration: none;
+    }
+
+    main a:hover {
+      text-decoration: underline;
+    }
+
+    .infobox {
+      float: right;
+      width: 290px;
+      background-color: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      margin: 0 0 15px 20px;
+      padding: 4px;
+      font-size: 12.5px;
+    }
+
+    .infobox-titulo {
+      background-color: #5A0A0A;
+      color: #ffffff;
       text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
+      font-weight: bold;
+      padding: 6px;
+      font-size: 14px;
+    }
+
+    .infobox-subtitulo {
+      background-color: #ffe3c6;
+      color: #3d0606;
+      text-align: center;
+      padding: 4px;
+      font-size: 12px;
+      border-bottom: 1px solid #a2a9b1;
+    }
+
+    .infobox-capa {
+      background-color: #e9ecef;
+      text-align: center;
+      margin: 4px 0;
+      border: 1px solid #eaecf0;
+    }
+
+    .infobox-capa img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .infobox td {
+      padding: 5px 6px;
+      border-top: 1px solid #eaecf0;
+      vertical-align: top;
+    }
+
+    .infobox td:first-child {
+      font-weight: bold;
+      width: 38%;
+    }
+
+    .indice-toc {
+      display: inline-block;
+      background-color: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 10px 16px;
+      margin: 10px 0 18px 0;
+      font-size: 13px;
+    }
+
+    .indice-titulo {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .indice-toc ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .indice-toc li {
+      margin: 3px 0;
+    }
+
+    h2.secao {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 21px;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      padding-bottom: 3px;
+      margin: 24px 0 10px 0;
+      color: #000000;
+    }
+
+    .categorias-box {
+      background-color: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 8px 12px;
+      margin-top: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .layout-wiki {
+        flex-direction: column;
+      }
+      aside.sidebar {
+        width: 100%;
+      }
+      .infobox {
+        float: none;
+        width: 100%;
+        margin: 0 0 15px 0;
+      }
     }
   </style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
+  <div class="layout-wiki">
+    <aside class="sidebar">
+      <div class="logo-wiki">
+        <span>TOUHOU WIKI</span>
+        <small>Koumakyou</small>
+      </div>
 
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
+      <div class="menu-bloco">
+        <h3>Navegação</h3>
+        <ul>
+          <li><a href="#">Página Principal</a></li>
+          <li><a href="#">Portal da Comunidade</a></li>
+          <li><a href="https://en.touhouwiki.net/wiki/Special:Random">Página Aleatória</a></li>
+          <li><a href="">Ajuda</a></li>
+        </ul>
 
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
+        <h3>O Jogo</h3>
+        <ul>
+          <li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil#Story">História</a></li>
+          <li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil#Gameplay">Jogabilidade</a></li>
+          <li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil/Spell_Cards">Spell Cards</a></li>
+          <li><a href="https://en.touhouwiki.net/wiki/Embodiment_of_Scarlet_Devil#Music">Música</a></li>
+        </ul>
 
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
-  <main>
+        <h3>Ferramentas</h3>
+        <ul>
+          <li><a href="#">Páginas afluentes</a></li>
+          <li><a href="#">Páginas especiais</a></li>
+          <li><a href="#">Versão para impressão</a></li>
+        </ul>
+      </div>
+    </aside>
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🔭</p>
+    <div class="coluna-principal">
+      <div class="barra-usuario">
+      </div>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto astronomia</h1>
+      <div class="barra-abas">
+        <div class="abas-grupo">
+          <a href="#" class="aba ativa">Página</a>
+          <a href="#" class="aba">Discussão</a>
+        </div>
 
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
-    <p>
-      Eu adoro olhar o céu à noite. Gosto de descobrir
-      o nome das estrelas e de imaginar como seria viajar até outro planeta.
-    </p>
+        <div class="abas-grupo">
+          <a href="#" class="aba ativa">Ler</a>
+          <a href="#" class="aba">Ver código-fonte</a>
+          <a href="#" class="aba">Ver histórico</a>
+          <div class="busca-wiki">
+            <input type="text" placeholder="Pesquisar na Touhou Wiki">
+          </div>
+        </div>
+      </div>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+      <main class="conteudo">
+        <h1 class="titulo-pagina">Touhou Koumakyou ~ the Embodiment of Scarlet Devil</h1>
+        <div class="subtitulo-wiki">Origem: Touhou Wiki</div>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
-    <ul>
-      <li>🪐 Ver os anéis de Saturno no telescópio</li>
-      <li>🌑 Acompanhar as fases da Lua</li>
-      <li>🚀 Assistir a lançamentos de foguetes ao vivo</li>
-    </ul>
+        <div class="infobox">
+          <div class="infobox-titulo">Touhou Koumakyou</div>
+          <div class="infobox-subtitulo">東方紅魔郷 ～ the Embodiment of Scarlet Devil.</div>
+          
+          <div class="infobox-capa">
+            <img src="https://mediaproxy.tvtropes.org/width/1200/https://static.tvtropes.org/pmwiki/pub/images/th06cover.png" alt="Capa de Touhou Koumakyou ~ the Embodiment of Scarlet Devil">
+          </div>
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um aplicativo que mostra quais planetas
-      dá para ver no céu em cada noite.
-    </p>
+          <table>
+            <tr>
+              <td>Desenvolvedor</td>
+              <td><a href="#">Team Shanghai Alice</a></td>
+            </tr>
+            <tr>
+              <td>Lançamento</td>
+              <td>11 de Agosto de 2002 (Comiket 62)</td>
+            </tr>
+            <tr>
+              <td>Gênero</td>
+              <td>Shoot 'em up vertical (Danmaku)</td>
+            </tr>
+            <tr>
+              <td>Plataforma</td>
+              <td>Windows</td>
+            </tr>
+          </table>
+        </div>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
+        <p>
+          <i><b>Touhou Koumakyou ~ the Embodiment of Scarlet Devil</b></i> (東方紅魔郷 ～ the Embodiment of Scarlet Devil., lit. "Terra Oriental do Demônio Escarlate") é o sexto jogo oficial da série <a href="#">Touhou Project</a>, desenvolvido pela <a href="#">Team Shanghai Alice</a>. Foi o primeiro título da franquia lançado para a plataforma Windows, marcando uma nova era e introduzindo o sistema moderno de <i>Spell Cards</i>.
+        </p>
 
-  </main>
+        <div class="indice-toc">
+          <div class="indice-titulo">Índice</div>
+          <ol>
+            <li><a href="#jogabilidade">Jogabilidade</a></li>
+            <li><a href="#enredo">Enredo</a></li>
+            <li><a href="#personagens">Personagens</a></li>
+            <li><a href="#musica">Música</a></li>
+          </ol>
+        </div>
 
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
+        <h2 class="secao" id="jogabilidade">Jogabilidade</h2>
+        <p>
+          <i>Embodiment of Scarlet Devil</i> é um jogo de tiro vertical (<i>bullet hell</i> / <i>danmaku</i>) composto por seis estágios principais e um estágio Extra. O jogador escolhe entre duas personagens jogáveis (<a href="#">Reimu Hakurei</a> ou <a href="#">Marisa Kirisame</a>), cada uma com dois tipos de ataque distintos, para desviar de densos padrões de projéteis e derrotar chefes utilizando bombas (<i>Spell Cards</i>).
+        </p>
 
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
+        <h2 class="secao" id="enredo">Enredo</h2>
+        <p>
+          Durante o verão em <a href="#">Gensokyo</a>, uma misteriosa e espessa névoa escarlate cobre toda a região, bloqueando a luz do sol e deixando o clima frio e sombrio. Para restaurar o verão e proteger os humanos, a sacerdotisa <a href="#">Reimu Hakurei</a> e a maga <a href="#">Marisa Kirisame</a> partem em investigação até a Mansão do Demônio Escarlate (<i>Scarlet Devil Mansion</i>), localizada próxima ao Lago Nebuloso.
+        </p>
 
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
+        <h2 class="secao" id="personagens">Personagens</h2>
+        <ul>
+          <li><b>Personagens Jogáveis:</b> <a href="#">Reimu Hakurei</a>, <a href="#">Marisa Kirisame</a></li>
+          <li><b>Estágio 1:</b> <a href="#">Rumia</a></li>
+          <li><b>Estágio 2:</b> <a href="#">Daiyousei</a> (Midboss), <a href="#">Cirno</a></li>
+          <li><b>Estágio 3:</b> <a href="#">Hong Meiling</a></li>
+          <li><b>Estágio 4:</b> <a href="#">Koakuma</a> (Midboss), <a href="#">Patchouli Knowledge</a></li>
+          <li><b>Estágio 5:</b> <a href="#">Sakuya Izayoi</a></li>
+          <li><b>Estágio 6:</b> <a href="#">Remilia Scarlet</a></li>
+          <li><b>Estágio Extra:</b> <a href="#">Flandre Scarlet</a></li>
+        </ul>
+
+        <h2 class="secao" id="musica">Música</h2>
+        <p>
+          Toda a trilha sonora foi composta por <a href="#">ZUN</a>, sendo a primeira da série produzida com sintetizadores MIDI modernos (como o Edirol SD-90) em vez dos chips FM antigos do PC-98. O jogo conta com temas icônicos da franquia, incluindo <i>"U.N. Owen Was Her?"</i> e <i>"Septette for the Dead Princess"</i>.
+        </p>
+
+        <div class="categorias-box">
+          <a href="#">Categorias</a>: <a href="#">Jogos oficiais</a> | <a href="#">Touhou Koumakyou</a> | <a href="#">Team Shanghai Alice</a> | <a href="#">Era Windows</a>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    let versaoGuardada = null;
+    async function conferir() {
+      try {
+        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
+        const versaoNova = await resposta.text();
+        if (versaoGuardada === null) {
+          versaoGuardada = versaoNova;
+        } else if (versaoNova !== versaoGuardada) {
+          location.reload();
+        }
+      } catch (erro) {}
+    }
+    if (location.protocol.startsWith('http')) {
+      conferir();
+      setInterval(conferir, 10000);
+    }
+  </script>
   <script>
     // Aqui o robô guarda o seu site do jeito que ele está agora.
     let versaoGuardada = null;
